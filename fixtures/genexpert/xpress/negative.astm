@@ -1,0 +1,14 @@
+H|@^\|URM-bz6I5DXA-31||ACME Health System SN 802108^GeneXpert^5.3|||||LIS||P|1394-97|20200320111029
+P|1|||{patient_id}|{patient_name}|||||||||||||||||||||
+O|1|{sample_id}||^^^{instrument_code:SARSCOV2}|R|20200320083015|||||||||ORH||||||||||F
+R|1|^^^{instrument_code:SARSCOV2}^Xpert Xpress SARS-CoV-2^1^^|NEGATIVE^|||||F||John Doe|20200320083015|20200320091814|DOEJ-840G3^708993^619334^145598631^00100^20901224
+R|2|^^^{instrument_code:SARSCOV2}^^^E^|NEG^|||
+R|3|^^^{instrument_code:SARSCOV2}^^^E^Ct|^0.0|||
+R|4|^^^{instrument_code:SARSCOV2}^^^E^EndPt|^3.0|||
+R|5|^^^{instrument_code:SARSCOV2}^^^N2^|NEG^|||
+R|6|^^^{instrument_code:SARSCOV2}^^^N2^Ct|^0.0|||
+R|7|^^^{instrument_code:SARSCOV2}^^^N2^EndPt|^-1.0|||
+R|8|^^^{instrument_code:SARSCOV2}^^^SPC^|PASS^|||
+R|9|^^^{instrument_code:SARSCOV2}^^^SPC^Ct|^28.6|||
+R|10|^^^{instrument_code:SARSCOV2}^^^SPC^EndPt|^329.0|||
+L|1|N

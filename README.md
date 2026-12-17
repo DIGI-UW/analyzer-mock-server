@@ -106,8 +106,8 @@ The destination must use `tcp://`. HTTP destinations are rejected.
 ## Replay A Manufacturer's Own Message
 
 For GeneXpert, `fixtures/genexpert/<assay>/<outcome>.astm` holds the ASTM messages Cepheid prints
-in its LIS guidance (303-0251 section 2.1.1 and 302-7279 section 6), unchanged except for
-placeholders. Push one as an instrument would send it:
+in its LIS guidance (303-0251 section 2.1.1, 302-7279 section 6, and the Xpert Xpress
+SARS-CoV-2 guidance of 23 March 2020, pages 3 and 4), unchanged except for placeholders. Push one as an instrument would send it:
 
 ```bash
 curl -s -X POST http://localhost:8085/simulate/fixture/genexpert_astm/hivvl/below-40 \
@@ -122,7 +122,7 @@ record (empty by default, as in Cepheid's examples), and `instrument_codes` maps
 code to the code this instrument sends for it (`{instrument_code:HIVVL}` in a fixture).
 `test_fixtures_match_profile.py` keeps the fixtures and the Bridge's baseline profile in step: every
 record and value in a fixture is declared by the profile, and every declared one is in a fixture.
-Assays today: `hivvl`, `cov-flu-rsv-plus`, `cov-flu-plus`, `cov-plus`.
+Assays today: `hivvl`, `cov-flu-rsv-plus`, `cov-flu-plus`, `cov-plus`, `xpress`.
 
 ### Control runs
 

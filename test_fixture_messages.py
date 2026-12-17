@@ -18,9 +18,10 @@ class TestFixtureMessages(unittest.TestCase):
         listed = fixture_messages.list_fixtures("genexpert")
 
         self.assertEqual(
-            {"hivvl", "cov-flu-rsv-plus", "cov-flu-plus", "cov-plus"}, set(listed))
+            {"hivvl", "cov-flu-rsv-plus", "cov-flu-plus", "cov-plus", "xpress"}, set(listed))
         self.assertIn("below-40", listed["hivvl"])
         self.assertIn("no-result", listed["cov-flu-rsv-plus"])
+        self.assertIn("presumptive-positive", listed["xpress"])
 
     def test_the_sample_patient_and_instrument_codes_are_substituted(self):
         message = fixture_messages.render(

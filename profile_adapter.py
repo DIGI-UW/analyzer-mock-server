@@ -112,8 +112,6 @@ def _profile_file_config(profile: Dict[str, Any]) -> Dict[str, Any]:
     file_format = defaults.get("fileFormat") or protocol.get("format")
     if isinstance(file_format, str) and file_format.strip():
         config["format"] = file_format
-    if isinstance(defaults.get("hasHeader"), bool):
-        config["has_header"] = defaults["hasHeader"]
 
     columns: Dict[str, str] = {}
     for header, normalized_key in (profile.get("column_mapping") or {}).items():
@@ -250,7 +248,7 @@ def load_profile_backed_template(
     if isinstance(fingerprint, str) and fingerprint:
         merged["resolvedProfile"]["revisionFingerprint"] = fingerprint
     merged["analyzer"] = {
-        "name": _required_profile_text(profile, "analyzer_name", source_label),
+        "name": _required_profile_text(profile["profileMeta"], "displayName", source_label),
         "model": _required_profile_text(profile, "model", source_label),
         "manufacturer": _required_profile_text(profile, "manufacturer", source_label),
         "category": _required_profile_text(profile, "category", source_label),

@@ -327,7 +327,6 @@ class TestProfileAdapterQualitativeLogic(unittest.TestCase):
             json.dump(
                 {
                     "profileMeta": {"id": "synth", "displayName": "Synthetic"},
-                    "analyzer_name": "Synthetic Analyzer",
                     "manufacturer": "Synthetic Manufacturer",
                     "model": "Synthetic Model",
                     "category": "MOLECULAR",

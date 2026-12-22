@@ -13,8 +13,6 @@ import pytest
 
 import fixture_messages
 
-pytestmark = pytest.mark.needs_bridge
-
 PROFILE_FILE = "cepheid-genexpert-astm.json"
 FAMILY = "genexpert"
 # 302-7279 prints the single-result assay's error and invalid examples under the two-assay panel's

@@ -59,9 +59,10 @@ addresses, analyzer types, or profile defaults.
 
 ## Development
 
-Use Python 3 and `uv`:
+Use Python 3 and `uv`. The tests read the Bridge's own profiles:
 
 ```bash
+export ANALYZER_BRIDGE_PROFILES_DIR=/path/to/openelis-analyzer-bridge/src/main/resources/analyzer-profiles
 uv run --with-requirements requirements.txt python -m pytest
 ```
 

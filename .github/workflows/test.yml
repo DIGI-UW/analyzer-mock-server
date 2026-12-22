@@ -15,6 +15,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # The mock keeps no copy of a Bridge profile; its tests read the Bridge's own.
+      - name: Checkout the Bridge's profiles
+        uses: actions/checkout@v4
+        with:
+          repository: DIGI-UW/openelis-analyzer-bridge
+          ref: develop
+          path: bridge
+          sparse-checkout: src/main/resources/analyzer-profiles
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -37,9 +46,10 @@ jobs:
           print('All templates valid')
           "
 
-      - name: Run unit tests
-        run: |
-          python -m pytest test_hl7.py test_protocols.py test_server.py test_priority_profile_templates.py test_bridge_profile_adapter.py test_analyzers_api.py test_analyzer_network_manager.py test_simulate_qc_default_contract_api.py test_simulate_astm_qc_api.py test_file_output_paths.py test_fixture_parser.py test_fixture_messages.py test_file_fixture_controls.py test_sender_identity.py test_completed_at.py -v --tb=short
+      - name: Run the tests
+        env:
+          ANALYZER_BRIDGE_PROFILES_DIR: ${{ github.workspace }}/bridge/src/main/resources/analyzer-profiles
+        run: python -m pytest -v --tb=short
 
       - name: Validate Python syntax
         run: |

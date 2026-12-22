@@ -1,6 +1,3 @@
-import os
-from pathlib import Path
-
 import pytest
 
 from profile_adapter import load_profile_backed_template
@@ -30,13 +27,8 @@ def test_priority_template_pins_exact_bridge_profile_revision(template_name, pro
     assert "perFileTestCode" not in template.get("fixture", {})
 
 
-@pytest.mark.needs_bridge
 @pytest.mark.parametrize("template_name,profile_ref", PRIORITY_PROFILE_REFS.items())
 def test_priority_template_loads_exact_bridge_profile(template_name, profile_ref):
-    profiles_dir = os.environ.get("ANALYZER_BRIDGE_PROFILES_DIR")
-    assert profiles_dir, "set ANALYZER_BRIDGE_PROFILES_DIR to the Bridge profile catalog"
-    assert Path(profiles_dir).is_dir(), profiles_dir
-
     template = TemplateLoader().load_template(template_name)
     merged = load_profile_backed_template(template_name, template)
 

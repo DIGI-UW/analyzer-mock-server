@@ -1,29 +1,18 @@
 """Test setup shared by every module.
 
-The file templates generate from a Bridge profile they pin by ID and revision. The mock's
-own tests use the copies in test_profiles. OpenELIS runs the tests marked needs_bridge with
-ANALYZER_BRIDGE_PROFILES_DIR set to its Bridge submodule, which checks those copies, the
-templates and the fixtures against the profiles the Bridge actually ships.
+The file templates generate from Bridge profiles they pin by ID and revision, and the fixtures
+are checked against those profiles. The mock keeps no copy of a profile: the tests read the
+Bridge's own files from the directory ANALYZER_BRIDGE_PROFILES_DIR names.
 """
 
 import os
 
 import pytest
 
-BRIDGE_PROFILES_SUPPLIED = bool(os.environ.get("ANALYZER_BRIDGE_PROFILES_DIR"))
-os.environ.setdefault(
-    "ANALYZER_BRIDGE_PROFILES_DIR", os.path.join(os.path.dirname(__file__), "test_profiles"))
-
 
 def pytest_configure(config):
-    config.addinivalue_line(
-        "markers", "needs_bridge: needs the Bridge's own profiles; runs in OpenELIS CI")
-
-
-def pytest_collection_modifyitems(config, items):
-    if BRIDGE_PROFILES_SUPPLIED:
-        return
-    skip = pytest.mark.skip(reason="needs the Bridge's profiles; OpenELIS runs it with both")
-    for item in items:
-        if "needs_bridge" in item.keywords:
-            item.add_marker(skip)
+    directory = os.environ.get("ANALYZER_BRIDGE_PROFILES_DIR")
+    if not directory or not os.path.isdir(directory):
+        raise pytest.UsageError(
+            "Set ANALYZER_BRIDGE_PROFILES_DIR to the Bridge's "
+            "src/main/resources/analyzer-profiles directory to run the tests.")

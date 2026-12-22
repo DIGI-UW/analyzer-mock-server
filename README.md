@@ -316,15 +316,17 @@ python3 server.py --serial-port /dev/pts/3 --serial-analyzer mindray_ba88a
 Run the complete mock suite:
 
 ```bash
+export ANALYZER_BRIDGE_PROFILES_DIR=/path/to/openelis-analyzer-bridge/src/main/resources/analyzer-profiles
 uv run --with-requirements requirements.txt python -m pytest
 ```
 
-The suite tests the mock on its own: the file templates generate from the copies
-of their Bridge profiles in `test_profiles`. Tests that need the Bridge as well
-are marked `needs_bridge` and skipped here; OpenELIS runs them, and the Bridge's
-cross-process result-traffic harness, against its Bridge and mock submodules,
-which record the versions that go together. To run them locally, set
-`ANALYZER_BRIDGE_PROFILES_DIR` to the Bridge's `src/main/resources/analyzer-profiles`.
+The mock keeps no copy of a Bridge profile. The suite reads the Bridge's own
+profiles, so set `ANALYZER_BRIDGE_PROFILES_DIR` to the Bridge's
+`src/main/resources/analyzer-profiles` before running it; it stops with that
+instruction otherwise. This repository's checks run it against the Bridge's
+`develop` branch. OpenELIS runs it again, with the Bridge's cross-process
+result-traffic harness, against its Bridge and mock submodules, which record the
+versions that go together.
 
 Focused tests should assert observable protocol behavior. Do not add filesystem
 scans or source-text guards for code that should simply be removed.

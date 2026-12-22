@@ -20,7 +20,6 @@ def _write_profile(path, profile_id="priority-profile", revision=1):
                     "id": profile_id,
                     "displayName": "Priority Profile",
                 },
-                "analyzer_name": "Priority Analyzer",
                 "manufacturer": "Example Manufacturer",
                 "model": "Example Model",
                 "category": "MOLECULAR",
@@ -59,7 +58,7 @@ def test_exact_bridge_profile_ref_resolves(tmp_path, monkeypatch):
 
     assert merged["fields"][0]["code"] == "TEST-1"
     assert merged["analyzer"] == {
-        "name": "Priority Analyzer",
+        "name": "Priority Profile",
         "model": "Example Model",
         "manufacturer": "Example Manufacturer",
         "category": "MOLECULAR",
